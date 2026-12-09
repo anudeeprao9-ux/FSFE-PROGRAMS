@@ -1,0 +1,61 @@
+type Grade = "A+" | "A" | "B" | "C" | "F";
+
+interface Student {
+  id: number;
+  name: string;
+  department: string;
+  marks: number[];
+}
+
+interface PerformanceReport {
+  studentId: number;
+  studentName: string;
+  averageMarks: number;
+  grade: Grade;
+}
+
+class DataRepository<T extends { id: number }> {
+  private items: T[] = [];
+
+  add(item: T): void {
+    this.items.push(item);
+  }
+
+  getById(id: number): T | undefined {
+    return this.items.find((item) => item.id === id);
+  }
+}
+
+function calculateGrade(average: number): Grade {
+  if (average >= 90) return "A+";
+  if (average >= 75) return "A";
+  if (average >= 60) return "B";
+  if (average >= 50) return "C";
+  return "F";
+}
+
+function generateReport(student: Student): PerformanceReport {
+  const total = student.marks.reduce((sum, mark) => sum + mark, 0);
+  const average = total / student.marks.length;
+
+  return {
+    studentId: student.id,
+    studentName: student.name,
+    averageMarks: Number(average.toFixed(2)),
+    grade: calculateGrade(average),
+  };
+}
+
+const studentRepo = new DataRepository<Student>();
+studentRepo.add({
+  id: 101,
+  name: "Anudeep Rao",
+  department: "Computer Science",
+  marks:,
+});
+
+const student = studentRepo.getById(101);
+if (student) {
+  const report = generateReport(student);
+  console.log(report);
+}

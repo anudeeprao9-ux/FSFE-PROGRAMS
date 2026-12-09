@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Extended Sports Training Timetable</title>
+  <style>
+    table {
+      width: 80%;
+      border-collapse: collapse;
+      margin: 20px auto;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 12px;
+    }
+    th {
+      background-color: #2c3e50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    .break-cell {
+      background-color: #f9e79f;
+      font-weight: bold;
+      color: #7d6608;
+    }
+  </style>
+</head>
+<body>
+
+  <table>
+    <tr>
+      <th>Day</th>
+      <th>Session 1 (Morning)</th>
+      <th>Session 2 (Morning)</th>
+      <th>Break</th>
+      <th>Session 3 (Afternoon)</th>
+    </tr>
+    <tr>
+      <td><strong>Monday</strong></td>
+      <td>Cricket</td>
+      <td>Football</td>
+      <td rowspan="6" class="break-cell">LUNCH<br>BREAK<br>(12:00 - 1:00)</td>
+      <td>Badminton</td>
+    </tr>
+    <tr>
+      <td><strong>Tuesday</strong></td>
+      <td>Basketball</td>
+      <td>Cricket</td>
+      <td>Football</td>
+    </tr>
+    <tr>
+      <td><strong>Wednesday</strong></td>
+      <td>Badminton</td>
+      <td>Basketball</td>
+      <td>Cricket</td>
+    </tr>
+    <tr>
+      <td><strong>Thursday</strong></td>
+      <td>Football</td>
+      <td>Badminton</td>
+      <td>Basketball</td>
+    </tr>
+    <tr>
+      <td><strong>Friday</strong></td>
+      <td>Cricket</td>
+      <td>Basketball</td>
+      <td>Badminton</td>
+    </tr>
+    <tr>
+      <td><strong>Saturday</strong></td>
+      <td>Football</td>
+      <td>Cricket</td>
+      <td>Basketball</td>
+    </tr>
+  </table>
+
+</body>
+</html>

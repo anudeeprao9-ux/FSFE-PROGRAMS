@@ -1,0 +1,25 @@
+const API_URL = "https://typicode.com";
+
+async function fetchStudentMarks(studentId) {
+  try {
+    console.log("Fetching student examination marks...");
+
+    const response = await fetch(`https://example.com{studentId}/marks`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error! Status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    console.log("--- Student Examination Report ---");
+    console.log(`Name: ${data.name}`);
+    console.log(`Roll No: ${data.rollNo}`);
+    console.log("Marks:", data.marks);
+
+  } catch (error) {
+    console.error("Failed to retrieve student marks:", error.message);
+  }
+}
+
+fetchStudentMarks(101);
